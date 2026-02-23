@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>For Sharral 🤍</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Handlee&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --pink-dark: #be185d;
+      --pink-medium: #db2777;
+      --pink-light: #fdf2f8;
+      --glass-bg: rgba(255, 255, 255, 0.85);
+    }
+
+    html, body {
+      overflow: hidden;
+      width: 100%;
+      height: 100dvh; 
+      position: fixed;
+      perspective: 1500px; /* Stronger 3D depth */
+    }
+
+    body {
+      background: linear-gradient(135deg, #ffe4e6 0%, #fbcfe8 50%, #f472b6 100%);
+      background-size: 400% 400%;
+      animation: gradientBG 15s ease infinite;
+      font-family: 'Fredoka', sans-serif;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      touch-action: none;
+    }
+
+    @keyframes gradientBG {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* 3D Dynamic Card */
+    .card-wrapper {
+      transform-style: preserve-3d;
+      will-change: transform;
+      transition: transform 0.2s ease-out;
+    }
+
+    .main-card {
+      transform-style: preserve-3d;
+      background: var(--glass-bg);
+      backdrop-filter: blur(15px);
+      border: 2px solid rgba(255, 255, 255, 0.6);
+      box-shadow: 0 45px 85px -15px rgba(190, 24, 93, 0.35);
+      border-radius: 2.5rem;
+      padding: 2rem;
+      max-width: 370px;
+      width: 92%;
+      text-align: center;
+      position: relative;
+    }
+
+    /* Depth layers */
+    .depth-title { transform: translateZ(50px); }
+    .depth-photos { transform: translateZ(70px); }
+    .depth-letter { transform: translateZ(40px); }
+    .depth-btn { transform: translateZ(60px); }
+
+    /* Improved Polaroid 3D */
+    .polaroid-3d {
+      transform-style: preserve-3d;
+      transition: all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      flex-shrink: 0;
+      background: white;
+      padding: 8px 8px 24px 8px;
+      border-radius: 6px;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+      scroll-snap-align: center;
+    }
+
+    .polaroid-3d:hover {
+      transform: translateZ(100px) rotateX(0deg) scale(1.15);
+      z-index: 100;
+    }
+
+    /* Contrast-Enhanced Letter Box */
+    .letter-box {
+      background: rgba(255, 255, 255, 0.65); /* Less transparent for readability */
+      border: 1px solid rgba(219, 39, 119, 0.2);
+      border-radius: 1.5rem;
+      padding: 1.25rem;
+      margin: 1.5rem 0;
+      text-align: left;
+      color: #374151; /* Darker gray for text contrast */
+      font-size: 14px;
+      line-height: 1.6;
+      max-height: 220px;
+      overflow-y: auto;
+      scrollbar-width: thin;
+      scrollbar-color: var(--pink-medium) transparent;
+      box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+    }
+
+    /* Custom Scrollbar for the Letter */
+    .letter-box::-webkit-scrollbar { width: 5px; }
+    .letter-box::-webkit-scrollbar-thumb { background: var(--pink-medium); border-radius: 10px; }
+
+    /* Heart System */
+    .floating-heart {
+      position: fixed;
+      pointer-events: none;
+      z-index: 1;
+      animation: heartFloat 6s ease-in forwards;
+      transform-style: preserve-3d;
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(100vh) translateZ(-100px) rotate(0deg); opacity: 0; }
+      20% { opacity: 0.8; }
+      100% { transform: translateY(-20vh) translateZ(300px) rotate(360deg); opacity: 0; }
+    }
+
+    .photo-stream {
+      display: flex;
+      gap: 1.25rem;
+      padding: 1.5rem 2rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    }
+    .photo-stream::-webkit-scrollbar { display: none; }
+
+    /* High-Contrast Button */
+    .action-btn {
+      background: var(--pink-medium);
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 1rem;
+      box-shadow: 0 10px 20px -5px var(--pink-medium);
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    .action-btn:active { transform: scale(0.9); box-shadow: 0 5px 10px var(--pink-medium); }
+
+  </style>
+</head>
+
+<body onmousemove="handleMove(event)" ontouchmove="handleTouch(event)">
+  <div id="bg-elements"></div>
+
+  <div class="card-wrapper" id="wrapper">
+    <div class="main-card">
+      <div class="absolute -top-6 -left-6 text-5xl" style="transform: translateZ(80px);">🧸</div>
+      <div class="absolute -bottom-8 -right-4 text-4xl" style="transform: translateZ(60px);">🍓</div>
+
+      <div class="depth-title">
+        <h1 class="text-3xl font-bold text-pink-600 mb-1" style="font-family: 'Handlee', cursive;">
+          for you, sharral 🤍
+        </h1>
+        <p class="text-pink-500 text-[10px] tracking-[0.4em] uppercase font-bold mb-2">forever & always</p>
+      </div>
+
+      <div class="photo-stream custom-scroll depth-photos">
+        <div class="polaroid-3d rotate-[-6deg] w-32">
+          <img src="zz.jpeg" class="w-full h-32 object-cover rounded-sm" onerror="this.src='https://via.placeholder.com/150/fce7f3/db2777?text=💌'"/>
+        </div>
+        <div class="polaroid-3d rotate-[4deg] w-32">
+          <img src="zz2.jpeg" class="w-full h-32 object-cover rounded-sm" onerror="this.src='https://via.placeholder.com/150/fce7f3/db2777?text=✨'"/>
+        </div>
+        <div class="polaroid-3d rotate-[-3deg] w-32">
+          <img src="zz1.jpeg" class="w-full h-32 object-cover rounded-sm" onerror="this.src='https://via.placeholder.com/150/fce7f3/db2777?text=🤍'"/>
+        </div>
+        <div class="polaroid-3d rotate-[5deg] w-32">
+          <img src="photo1.jpeg" class="w-full h-32 object-cover rounded-sm" onerror="this.src='https://via.placeholder.com/150/fce7f3/db2777?text=🎀'"/>
+        </div>
+        <div class="polaroid-3d rotate-[-2deg] w-32">
+          <img src="photo2.jpeg" class="w-full h-32 object-cover rounded-sm" onerror="this.src='https://via.placeholder.com/150/fce7f3/db2777?text=🍼'"/>
+        </div>
+      </div>
+
+      <div class="letter-box depth-letter">
+        <p class="text-pink-600 font-bold text-center mb-3 uppercase tracking-widest text-[10px]">read this baby</p>
+        <p class="mb-4">sharral, i’ve been sitting here thinking about everything, and i just need to get this out. first of all, seeing what you sent me about feeling like you don’t deserve me? sayang, you have it backwards. i’m the one who’s lucky. knowing you used to be such a hater with guys and seeing how you’ve opened up your whole heart just for me… it’s the best feeling in the world. you’re my literal green flag ❤️‍🩹💞</p>
+        <p class="mb-4">i saw your repost about feeling insecure and that fear of failing as an older sister, and it really hit home for me. i get it, sharral, because i’m the oldest son too. we both carry that same weight and that same pressure of feeling like we can't mess up. it’s hard when you feel like everyone is watching, but i want you to know you never have to be 'perfect' for me.</p>
+        <p class="mb-4">whether it's school or anything else, don't let it make you feel like you aren't enough. you’re so talented—the way you sing and play guitar is something a test can’t ever measure. you’re already amazing exactly as you are 🤍☹️</p>
+        <p class="mb-4 text-pink-600 font-semibold italic">i love that with you, i don’t have to tone myself down. i can be my clingy, energetic, 'unhinged' self and you actually love it. i love hearing your voice, sharral. it’s the only thing that really calms my mind 🥺🥺</p>
+        <p class="mb-4">i love how honest you are about your past and why you are the way you are. it makes me love you more knowing you trust me with your secrets. and please, never hide your eyes from me because you're scared i'll see 'flaws.' when i look at you, i’m just admiring the most beautiful person i've ever known ❤️‍🩹❤️‍🩹</p>
+        <p>i promise to always communicate, to give you reassurance, and to be your safe space forever. i want us to grow and develop together—to be each other's first and last. you aren't just my girlfriend; you're my favorite person in the world. i really hope we keep this bond forever and never get bored because i'll always choose you. amiin. i love you more than anything, sharral 🥺🤍</p>
+      </div>
+
+      <div class="depth-btn">
+        <button onclick="getReminder()" class="action-btn">✨ CLICK THIS</button>
+        <p id="reminderMsg" class="mt-4 text-sm font-semibold text-pink-700 min-h-[1.5rem] italic"></p>
+      </div>
+
+      <div class="mt-6 bg-white/60 p-3 rounded-2xl border border-pink-200 flex items-center gap-4 shadow-sm" style="transform: translateZ(30px);">
+        <img id="albumArt" src="album.jpg" class="w-10 h-10 rounded-full border-2 border-pink-400" onerror="this.src='https://via.placeholder.com/50/fce7f3/db2777?text=🎧'"/>
+        <div class="text-left flex-1 overflow-hidden">
+          <p class="text-[10px] font-bold text-pink-600">NOW PLAYING</p>
+          <p class="text-[11px] font-bold text-gray-700 truncate overflow-hidden">our song 🎧</p>
+          <audio id="music" src="song.mp3" loop></audio>
+          <div class="flex items-center gap-2">
+             <button onclick="togglePlay()" id="playBtn" class="text-pink-600 text-lg">▶</button>
+             <input id="progress" type="range" value="0" class="w-full h-1 bg-pink-200 accent-pink-600 rounded-lg appearance-none cursor-pointer">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const wrapper = document.getElementById('wrapper');
+
+    function handleMove(e) {
+      const x = (window.innerWidth / 2 - e.pageX) / 20;
+      const y = (window.innerHeight / 2 - e.pageY) / 20;
+      wrapper.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+    }
+
+    function handleTouch(e) {
+      const touch = e.touches[0];
+      const x = (window.innerWidth / 2 - touch.pageX) / 20;
+      const y = (window.innerHeight / 2 - touch.pageY) / 20;
+      wrapper.style.transform = `rotateY(${-x}deg) rotateX(${y}deg)`;
+    }
+
+    function spawnHeart() {
+      const h = document.createElement('div');
+      h.className = 'floating-heart';
+      h.innerText = ['💖', '🌸', '✨', '🎀', '🍓'][Math.floor(Math.random() * 5)];
+      h.style.left = Math.random() * 100 + 'vw';
+      h.style.fontSize = Math.random() * 20 + 20 + 'px';
+      document.getElementById('bg-elements').appendChild(h);
+      setTimeout(() => h.remove(), 6000);
+    }
+    setInterval(spawnHeart, 500);
+
+    const reminders = [
+      "you're already perfect for me, baby 🤍",
+      "i'm so proud of you, sharral ✨",
+      "you don't have to be perfect, just be you 🥺",
+      "it's you and me forever baby ❤️‍🩹",
+      "i'm never leaving your side 🌸",
+      "your voice is my favorite music 🎧"
+    ];
+
+    function getReminder() {
+      const msg = document.getElementById("reminderMsg");
+      msg.innerText = reminders[Math.floor(Math.random() * reminders.length)];
+      for(let i=0; i<10; i++) setTimeout(spawnHeart, i*100);
+    }
+
+    const music = document.getElementById("music");
+    const playBtn = document.getElementById("playBtn");
+    function togglePlay() {
+      if (music.paused) { music.play(); playBtn.innerText = "⏸"; }
+      else { music.pause(); playBtn.innerText = "▶"; }
+    }
+    music.ontimeupdate = () => {
+      document.getElementById("progress").value = (music.currentTime / music.duration) * 100;
+    };
+  </script>
+</body>
+</html>
